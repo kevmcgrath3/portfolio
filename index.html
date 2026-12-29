@@ -209,6 +209,7 @@ h1.name{font-family:Italiana,"Bodoni 72",Didot,serif;font-size:clamp(2.7rem,7.5v
 /* ===== PROJECTS: edit text here. imgs = [file name start, how many] ===== */
 const DIR = "images-engineering/";
 const projects = [
+ {t:"Trash&Compact",d:"Fall 2026",c:"Design & Build",imgs:["trash",2,"gif"],x:"Along with an engineering team, I designed a kitchen trash can with a built-in compactor that cleanly compresses the trash within the bag, respects the bag’s material limitations, opens when pushed against the wall, and requires minimal force. This was a semester-long capstone project."},
  {t:"Consumer Packaging Nozzle Design",d:"Summer 2026",c:"Industry",imgs:["NozzleDesign",2],x:"10-week internship at Flexpenser AB in Stockholm. Worked on 15+ dispensing prototypes using an elastic membrane nozzle, coordinating with suppliers and testing performance."},
  {t:"Fluid Trajectories Under Propeller Downwash",d:"Spring 2026",c:"Research",imgs:["DownwashResearch",3],x:"Research with the Zenit Lab, in a group of three, using experimental apparatus to study how quadcopter downwash affects fluid spray."},
  {t:"Everyday Item CAD Models",d:"Spring 2026",c:"CAD",imgs:["CADModels",4],x:"CAD models of everyday items."},
@@ -226,7 +227,7 @@ const projects = [
 
 const $ = s => document.querySelector(s);
 const el = (tag, props={}) => Object.assign(document.createElement(tag), props);
-const files = p => p.imgs ? Array.from({length:p.imgs[1]},(_,i)=>DIR+p.imgs[0]+(i+1)+".png") : [];
+const files = p => p.imgs ? Array.from({length:p.imgs[1]},(_,i)=>DIR+p.imgs[0]+(i+1)+"."+(p.imgs[2]||"png")) : [];
 const box = $("#box");
 
 function show(node){ $("#boxBody").replaceChildren(node); box.showModal(); }
