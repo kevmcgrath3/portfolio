@@ -218,16 +218,16 @@ const projects = [
  {t:"Aerospace CAD Models",d:"Summer 2025",c:"Industry",imgs:["Aero",2],x:"12-week internship at Spincraft MA, making CAD models and shop drawings of spin-forming tooling for aerospace parts."},
  {t:"Heat Pump Lab",d:"Spring 2025",c:"Thermal",imgs:["Heatpump",1],x:"ENGN710 Thermodynamics group project evaluating an instructional heat pump."},
  {t:"Solar-Powered Hydrogen Power Plant",d:"Spring 2025",c:"Thermal",imgs:["Powerplant",1],x:"Thermodynamic flow chart applying energy-law analysis, plus an economic analysis projecting $36M in annual revenue."},
- {t:"Vibration Isolation Machine",d:"Spring 2024",c:"Design & Build",x:"Designed a vibration-isolation apparatus, optimized it with MATLAB, and built a physical prototype."},
- {t:"Mass Launcher",d:"Spring 2024",c:"Design & Build",x:"Group task to find which combination of known masses and springs launches a mass at the highest velocity."},
+ {t:"Vibration Isolation Machine",imgs:["Vibe",1],d:"Spring 2024",c:"Design & Build",x:"Designed a vibration-isolation apparatus, optimized it with MATLAB, and built a physical prototype."},
+ {t:"Mass Launcher",imgs:["Mass",2],d:"Spring 2024",c:"Design & Build",x:"Group task to find which combination of known masses and springs launches a mass at the highest velocity."},
  {t:"Photobooth",d:"Fall 2023",c:"Design & Build",imgs:["Photobooth",3],x:"Working camera built from an Arduino, Raspberry Pi, camera, button, and thermal printer, with Python code and a CAD model."},
- {t:"Bin Buddy",d:"Fall 2023",c:"Human-Centered",x:"Human-centered design with a persona based on a student's needs and a high-fidelity 1/4-scale prototype."},
- {t:"Sit N' Stand",d:"Fall 2023",c:"Human-Centered",x:"A chair supporting both sitting and standing, developed from an office worker persona through ideation and low-fidelity prototypes."}
+ {t:"Bin Buddy",imgs:["Bin",1],d:"Fall 2023",c:"Human-Centered",x:"Human-centered design with a persona based on a student's needs and a high-fidelity 1/4-scale prototype."},
+ {t:"Sit N' Stand",imgs:["Sit",2],d:"Fall 2023",c:"Human-Centered",x:"A chair supporting both sitting and standing, developed from an office worker persona through ideation and low-fidelity prototypes."}
 ];
 
 const $ = s => document.querySelector(s);
 const el = (tag, props={}) => Object.assign(document.createElement(tag), props);
-const files = p => p.found ? p.found : p.imgs ? Array.from({length:p.imgs[1]},(_,i)=>DIR+p.imgs[0]+(i+1)+".png") : [];
+const files = p => p.imgs ? Array.from({length:p.imgs[1]},(_,i)=>DIR+p.imgs[0]+(i+1)+".png") : [];
 const box = $("#box");
 
 function show(node){ $("#boxBody").replaceChildren(node); box.showModal(); }
@@ -362,37 +362,6 @@ listFolder("Images-music").then(list=>list.filter(n=>!/^music1\./i.test(n)).forE
   const src=path("Images-music",n);
   $("#musicGallery").append(el("img",{src,alt:"",loading:"lazy",onclick:()=>zoom(src)}));
 }));
-
-/* ===== PICTURES FOR THESE PROJECTS: found by the start of the file name ===== */
-const finders={
-  "Vibration Isolation Machine":{match:/^vibration/i,stems:["VibrationIsolation","VibrationIsolationMachine","Vibration"]},
-  "Mass Launcher":{match:/^(mass|launcher)/i,stems:["MassLauncher","Masslauncher"]},
-  "Bin Buddy":{match:/^bin/i,stems:["BinBuddy","Binbuddy"]},
-  "Sit N' Stand":{match:/^sit/i,stems:["SitNStand","SitnStand","Sitnstand","SitStand","SitandStand"]}
-};
-async function probe(stems){
-  for(const stem of stems) for(const type of TYPES){
-    if(!await loads(DIR+stem+"1."+type)) continue;
-    const found=[DIR+stem+"1."+type];
-    for(let n=2;n<=12;n++){
-      let hit=null;
-      for(const t of TYPES){ hit=await loads(DIR+stem+n+"."+t); if(hit) break; }
-      if(!hit) break;
-      found.push(hit);
-    }
-    return found;
-  }
-  return [];
-}
-listFolder("images-engineering").then(async list=>{
-  await Promise.all(projects.filter(p=>finders[p.t]).map(async p=>{
-    const f=finders[p.t];
-    const named=list.filter(n=>f.match.test(n)).map(n=>path("images-engineering",n));
-    p.found=named.length ? named : await probe(f.stems);
-  }));
-  const current=document.querySelector("#filters button[aria-pressed=true]").textContent;
-  drawProjects(current);
-});
 
 /* ===== NAME ANIMATION AND CONTACT ===== */
 let n=0;
