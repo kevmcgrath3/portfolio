@@ -4,103 +4,233 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevin McGrath | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f7f5f1; --ink:#1c1c1c; --soft:#666; --accent:#b4472e; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, sans-serif; }
-  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid #ddd; padding:14px 20px; display:flex; flex-wrap:wrap; gap:20px; }
-  nav a { color:var(--ink); text-decoration:none; }
-  nav a:hover { color:var(--accent); }
-  header, section, footer { max-width:1000px; margin:0 auto; padding:56px 20px; }
-  h1 { font-size:clamp(2.4rem, 8vw, 4.5rem); line-height:1.05; margin:0 0 12px; }
-  h2 { border-bottom:3px solid var(--accent); display:inline-block; margin-top:0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:24px; }
-  .photo { aspect-ratio:4/3; background:#e4e0d8; color:var(--soft); display:flex; align-items:center; justify-content:center; }
-  img { width:100%; display:block; }
-  iframe { width:100%; aspect-ratio:16/9; border:0; }
-  h3 { margin:12px 0 4px; }
-  .date { color:var(--soft); font-size:.9rem; margin:0; }
+/* ===== COLORS: change these to restyle the whole site ===== */
+:root{--cream:#EBECE4;--grey:#919191;--wine:#471E27;--taupe:#766A62;--navy:#10293D;--gutter:clamp(18px,4vw,72px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--navy);font:300 16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,.label,nav,button{font-family:"Space Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-transform:uppercase}
+h1{font-size:clamp(2.8rem,8vw,7.5rem)}
+h2{font-size:clamp(2.2rem,5vw,4.6rem)}
+h3{font-size:1.3rem}
+a{color:inherit}
+.wrap{width:100%;max-width:1800px;margin:0 auto;padding:0 var(--gutter)}
+.top{position:sticky;top:0;z-index:5;background:var(--cream)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--grey)}
+.top a{text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{padding:5px 14px;border:1px solid transparent;border-radius:40px}
+nav a:hover{border-color:var(--grey)}
+nav a[aria-current]{background:var(--navy);color:var(--cream)}
+.view{display:none;padding-bottom:80px}
+.view.on{display:block}
+.head{display:grid;grid-template-columns:3fr 2fr;gap:40px;align-items:end;padding:56px 0 36px}
+.head p{margin:0;max-width:52ch}
+.oval{position:relative;display:inline-block}
+.oval::after{content:"";position:absolute;inset:-6% -9%;border:1px solid var(--wine);border-radius:50%;transform:rotate(-6deg);pointer-events:none}
+.hero{display:block;width:100%;height:clamp(240px,48vh,560px);object-fit:cover;background:var(--taupe);filter:grayscale(1)}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:22px 0 60px;border-bottom:1px solid var(--grey)}
+.label{font-size:.78rem;color:var(--taupe);text-transform:uppercase;letter-spacing:.08em}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+.tiles a{display:flex;flex-direction:column;justify-content:space-between;min-height:240px;padding:22px;text-decoration:none;color:var(--cream);transition:transform .2s}
+.tiles a:hover{transform:translateY(-6px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+button{cursor:pointer;background:none;border:1px solid var(--grey);color:var(--navy);border-radius:40px;padding:6px 16px;font-size:.95rem}
+button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:44px 24px}
+.card{cursor:pointer;border:0;border-radius:0;padding:0;text-align:left;font-family:Inter,sans-serif;font-weight:300;display:flex;flex-direction:column;gap:8px}
+.thumb{width:100%;aspect-ratio:16/10;background:#fff;object-fit:contain;transition:opacity .2s}
+.card:hover .thumb{opacity:.82}
+.noimg{display:flex;align-items:center;justify-content:center;background:var(--taupe);color:var(--cream);font:300 1.6rem "Space Grotesk";text-align:center;padding:20px}
+.card h3{border-top:1px solid var(--grey);padding-top:12px;width:100%}
+.carousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch}
+.carousel img{height:clamp(320px,70vh,800px);width:auto;max-width:100%;object-fit:contain;scroll-snap-align:center;flex:0 0 auto;cursor:zoom-in}
+.controls{display:flex;align-items:center;gap:12px;margin-top:20px}
+.controls span{margin-left:auto}
+.cols{display:grid;grid-template-columns:3fr 2fr;gap:40px}
+iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}
+.entry{border-top:1px solid var(--grey);padding:18px 0 26px}
+.gallery{columns:4 300px;column-gap:16px}
+.gallery img{width:100%;margin-bottom:16px;cursor:zoom-in;display:block}
+.quote{background:var(--wine);color:var(--cream);padding:36px;margin-top:50px;font:300 1.6rem/1.35 "Space Grotesk"}
+dialog{border:0;padding:0;background:var(--cream);color:var(--navy);width:min(1300px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(16,41,61,.85)}
+.modal{display:grid;grid-template-columns:2fr 1fr;gap:28px;padding:28px}
+.modal .big{width:100%;height:65vh;object-fit:contain;background:#fff}
+.strip{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.strip img{height:70px;cursor:pointer;background:#fff}
+footer .wrap{border-top:1px solid var(--grey);padding-top:30px;padding-bottom:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+@media(max-width:850px){.head,.cols,.modal{grid-template-columns:1fr}.meta,.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tiles a{padding:14px;min-height:150px}.tiles h3{font-size:1rem;overflow-wrap:anywhere}h1{font-size:2.6rem}h2{font-size:2rem}.modal .big{height:45vh}}
 </style>
 </head>
 <body>
 
-<nav>
-  <a href="#engineering">Engineering</a>
-  <a href="#apparel">Apparel Design</a>
-  <a href="#music">Music</a>
-  <a href="#photography">Photography</a>
-</nav>
+<div class="top"><div class="wrap">
+  <a href="#home">Kevin McGrath</a>
+  <nav><a href="#home">Index</a><a href="#engineering">Engineering</a><a href="#fashion">Fashion</a><a href="#music">Music</a><a href="#photography">Photography</a></nav>
+</div></div>
 
-<header>
-  <h1>Kevin McGrath</h1>
-  <p>Mechanical engineering, fashion design, music, and photography.</p>
-</header>
+<main class="wrap">
 
-<section id="engineering">
-  <h2>Engineering</h2>
-  <div class="grid">
-    <!-- To add a picture, replace a "photo" box with: <img src="images/nozzle-1.jpg" alt="Nozzle prototype"> -->
-    <article>
-      <div class="photo">Photo</div>
-      <h3>Dispensing Nozzle Design and Prototyping</h3>
-      <p class="date">Summer 2026</p>
-      <p>Internship at Flexpenser AB in Stockholm, working on prototypes with an elastic membrane nozzle.</p>
-    </article>
-    <article>
-      <div class="photo">Photo</div>
-      <h3>Fluid Trajectories Under Propeller Downwash</h3>
-      <p class="date">Spring 2026</p>
-      <p>Group research with the Zenit Lab on how quadcopter downwash affects fluid spray.</p>
-    </article>
-    <article>
-      <div class="photo">Photo</div>
-      <h3>Photobooth</h3>
-      <p class="date">Fall 2023</p>
-      <p>A working camera built with Arduino, Raspberry Pi, and a thermal printer.</p>
-    </article>
+<section class="view" id="v-home">
+  <div class="head">
+    <h1><span class="oval">Who is</span><br>Kevin McGrath?</h1>
+    <p>Mechanical engineer, fashion designer, musician and photographer. A collection of things built, sewn, composed and shot.</p>
+  </div>
+  <img class="hero" src="images-fashion/Fashion1.png" alt="Fashion design work">
+  <div class="meta">
+    <div><div class="label">Engineering</div>Prototyping, CAD, research</div>
+    <div><div class="label">Fashion</div>Fashion at Brown Design</div>
+    <div><div class="label">Music</div>Composer, producer, vocalist</div>
+    <div><div class="label">Photography</div>Fashion@Brown</div>
+  </div>
+  <div class="tiles">
+    <a href="#engineering" style="background:var(--navy)"><span>01</span><h3>Engineering</h3></a>
+    <a href="#fashion" style="background:var(--wine)"><span>02</span><h3>Fashion</h3></a>
+    <a href="#music" style="background:var(--taupe)"><span>03</span><h3>Music</h3></a>
+    <a href="#photography" style="background:var(--grey)"><span>04</span><h3>Photography</h3></a>
   </div>
 </section>
 
-<section id="apparel">
-  <h2>Apparel Design</h2>
-  <p>Member of the Fashion at Brown design team for three consecutive years.</p>
-  <div class="grid">
-    <div class="photo">Photo</div>
-    <div class="photo">Photo</div>
-    <div class="photo">Photo</div>
-  </div>
+<section class="view" id="v-engineering">
+  <div class="head"><h2><span class="oval">Engineering</span></h2><p>Industry work, research and course projects. Filter by type, then select a project for details and more images.</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="projects"></div>
 </section>
 
-<section id="music">
-  <h2>Music</h2>
-  <p>Composer, producer, lyricist, vocal performer.</p>
-  <div class="grid">
-    <article>
-      <iframe src="https://www.youtube.com/embed/SogqXkc3tuk" title="Music video" allowfullscreen></iframe>
-    </article>
-    <article>
-      <h3>Crasher</h3>
-      <p>One of two composers on an hour-long student film, premiered May 2025 at the Avon Theatre in Providence.</p>
-      <h3>Shoes On the Bed</h3>
-      <p>Composing dreamy electronic music for a college interview series.</p>
-    </article>
-  </div>
+<section class="view" id="v-fashion">
+  <div class="head"><h2><span class="oval">Apparel</span> Design</h2><p>Member of the Fashion at Brown Design team for three consecutive years.</p></div>
+  <div class="carousel" id="carousel"></div>
+  <div class="controls"><button id="prev" aria-label="Previous">&larr;</button><button id="next" aria-label="Next">&rarr;</button><span id="count"></span></div>
 </section>
 
-<section id="photography">
-  <h2>Photography</h2>
-  <p>Photographer with Fashion@Brown. Featured in a Rhode Island School of Design senior zine.</p>
-  <div class="grid">
-    <div class="photo">Photo</div>
-    <div class="photo">Photo</div>
-    <div class="photo">Photo</div>
+<section class="view" id="v-music">
+  <div class="head"><h2><span class="oval">Music</span></h2><p>Composer, producer, lyricist and vocal performer.</p></div>
+  <div class="cols">
+    <div><iframe src="https://www.youtube.com/embed/SogqXkc3tuk" title="Kevin McGrath music video" allowfullscreen></iframe></div>
+    <div>
+      <div class="entry"><h3>Crasher</h3><p>One of two composers on an hour-long student film about psychedelic dance music. Premiered May 2025 at the Avon Theatre, Providence, RI.</p></div>
+      <div class="entry"><h3>Shoes On the Bed</h3><p>Composing dreamy electronic music for a college interview series.</p>
+        <a href="https://www.youtube.com/@sh0es0nthebed" target="_blank" rel="noopener">YouTube</a> &nbsp;/&nbsp; <a href="https://www.instagram.com/sh0es0nthebed" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
   </div>
+  <div class="gallery" id="musicGallery" style="margin-top:40px"></div>
 </section>
 
-<footer>
-  <p>Contact: add your email or LinkedIn link here.</p>
-</footer>
+<section class="view" id="v-photography">
+  <div class="head"><h2><span class="oval">Photography</span></h2><p>Active photographer in Fashion@Brown.</p></div>
+  <div class="gallery" id="photoGallery"></div>
+  <div class="quote">Featured in the Rhode Island School of Design Senior Zine.</div>
+</section>
 
+</main>
+
+<footer><div class="wrap">
+  <span>Kevin McGrath</span>
+  <!-- Add contact links here, for example: <a href="mailto:you@example.com">Email</a> -->
+  <a href="#home">Back to index</a>
+</div></footer>
+
+<dialog id="box"><div style="text-align:right;padding:14px 20px 0"><button id="close">Close</button></div><div id="boxBody"></div></dialog>
+
+<script>
+/* ===== PROJECTS: edit text here. imgs = [file name start, how many] ===== */
+const DIR = "images-engineering/";
+const projects = [
+ {t:"Consumer Packaging Nozzle Design",d:"Summer 2026",c:"Industry",imgs:["NozzleDesign",2],x:"10-week internship at Flexpenser AB in Stockholm. Worked on 15+ dispensing prototypes using an elastic membrane nozzle, coordinating with suppliers and testing performance."},
+ {t:"Fluid Trajectories Under Propeller Downwash",d:"Spring 2026",c:"Research",imgs:["DownwashResearch",3],x:"Research with the Zenit Lab, in a group of three, using experimental apparatus to study how quadcopter downwash affects fluid spray."},
+ {t:"Everyday Item CAD Models",d:"Spring 2026",c:"CAD",imgs:["CADModels",4],x:"CAD models of everyday items."},
+ {t:"Deflection-Based Scale",d:"Fall 2025",c:"Design & Build",imgs:["Deflection",3],x:"Group of three designing a scale from acrylic beams, with theoretical deflection and spring constant calculations."},
+ {t:"Stroke Ratio Vorticity Analysis",d:"Fall 2025",c:"Research",imgs:["Stokes",3],x:"PIV analysis in MATLAB using a laser and tracer particles."},
+ {t:"Aerospace CAD Models",d:"Summer 2025",c:"Industry",imgs:["Aero",2],x:"12-week internship at Spincraft MA, making CAD models and shop drawings of spin-forming tooling for aerospace parts."},
+ {t:"Heat Pump Lab",d:"Spring 2025",c:"Thermal",imgs:["Heatpump",1],x:"ENGN710 Thermodynamics group project evaluating an instructional heat pump."},
+ {t:"Solar-Powered Hydrogen Power Plant",d:"Spring 2025",c:"Thermal",imgs:["Powerplant",1],x:"Thermodynamic flow chart applying energy-law analysis, plus an economic analysis projecting $36M in annual revenue."},
+ {t:"Vibration Isolation Machine",d:"Spring 2024",c:"Design & Build",x:"Designed a vibration-isolation apparatus, optimized it with MATLAB and built a physical prototype."},
+ {t:"Mass Launcher",d:"Spring 2024",c:"Design & Build",x:"Group task to find which combination of known masses and springs launches a mass at the highest velocity."},
+ {t:"Photobooth",d:"Fall 2023",c:"Design & Build",imgs:["Photobooth",3],x:"Working camera built from an Arduino, Raspberry Pi, camera, button and thermal printer, with Python code and a CAD model."},
+ {t:"Bin Buddy",d:"Fall 2023",c:"Human-Centered",x:"Human-centered design with a persona based on a student's needs and a high-fidelity 1/4-scale prototype."},
+ {t:"Sit N' Stand",d:"Fall 2023",c:"Human-Centered",x:"A chair supporting both sitting and standing, developed from an office worker persona through ideation and low-fidelity prototypes."}
+];
+
+const $ = s => document.querySelector(s);
+const el = (tag, props={}) => Object.assign(document.createElement(tag), props);
+const files = p => p.imgs ? Array.from({length:p.imgs[1]},(_,i)=>DIR+p.imgs[0]+(i+1)+".png") : [];
+const box = $("#box");
+
+function show(node){ $("#boxBody").replaceChildren(node); box.showModal(); }
+function zoom(src){ const d=el("div",{className:"modal"}); d.style.gridTemplateColumns="1fr"; d.append(el("img",{src,className:"big",alt:""})); show(d); }
+function openProject(p){
+  const d=el("div",{className:"modal"}), left=el("div"), right=el("div"), f=files(p);
+  if(f.length){
+    const big=el("img",{src:f[0],className:"big",alt:p.t}); left.append(big);
+    const strip=el("div",{className:"strip"});
+    if(f.length>1) f.forEach(src=>strip.append(el("img",{src,alt:"",onclick:()=>big.src=src})));
+    left.append(strip);
+  } else left.append(el("div",{className:"noimg big",textContent:p.t}));
+  right.append(el("div",{className:"label",textContent:p.d+" / "+p.c}), el("h3",{textContent:p.t}), el("p",{textContent:p.x}));
+  d.append(left,right); show(d);
+}
+$("#close").onclick=()=>box.close();
+box.onclick=e=>{ if(e.target===box) box.close(); };
+
+function drawProjects(cat){
+  $("#projects").replaceChildren(...projects.filter(p=>cat==="All"||p.c===cat).map(p=>{
+    const card=el("button",{className:"card",onclick:()=>openProject(p)});
+    const pic=p.imgs ? el("img",{className:"thumb",src:files(p)[0],alt:p.t,loading:"lazy"}) : el("span",{className:"thumb noimg",textContent:p.t});
+    card.append(pic, el("h3",{textContent:p.t}), el("span",{className:"label",textContent:p.d+" / "+p.c}));
+    return card;
+  }));
+}
+["All",...new Set(projects.map(p=>p.c))].forEach((c,i)=>{
+  const b=el("button",{textContent:c});
+  b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{ document.querySelectorAll("#filters button").forEach(o=>o.setAttribute("aria-pressed",o===b)); drawProjects(c); };
+  $("#filters").append(b);
+});
+drawProjects("All");
+
+/* ===== FASHION CAROUSEL: change the 7 if you add photos ===== */
+const car=$("#carousel");
+for(let i=1;i<=7;i++){ const src="images-fashion/Fashion"+i+".png"; car.append(el("img",{src,alt:"Apparel design "+i,onclick:()=>zoom(src)})); }
+const slides=[...car.children];
+let at=0;
+function go(i){
+  at=(i+slides.length)%slides.length;
+  const s=slides[at];
+  car.scrollTo({left:car.scrollLeft+s.getBoundingClientRect().left-car.getBoundingClientRect().left-(car.clientWidth-s.clientWidth)/2,behavior:"smooth"});
+  $("#count").textContent=(at+1)+" / "+slides.length;
+}
+$("#prev").onclick=()=>go(at-1);
+$("#next").onclick=()=>go(at+1);
+$("#count").textContent="1 / "+slides.length;
+addEventListener("keydown",e=>{ if(location.hash==="#fashion"&&!box.open){ if(e.key==="ArrowRight")go(at+1); if(e.key==="ArrowLeft")go(at-1); }});
+
+/* ===== MUSIC + PHOTOGRAPHY: shows whatever images are in these GitHub folders (live site only) ===== */
+async function fillFromFolder(folder, target){
+  if(!location.hostname.endsWith(".github.io")) return;
+  const user=location.hostname.split(".")[0];
+  try{
+    const r=await fetch(`https://api.github.com/repos/${user}/${location.hostname}/contents/${folder}`);
+    if(!r.ok) return;
+    (await r.json()).filter(f=>/\.(png|jpe?g|gif|webp)$/i.test(f.name)).forEach(f=>{
+      const src=folder+"/"+encodeURIComponent(f.name);
+      $(target).append(el("img",{src,alt:"",loading:"lazy",onclick:()=>zoom(src)}));
+    });
+  }catch(e){}
+}
+fillFromFolder("Images-music","#musicGallery");
+fillFromFolder("images-photography","#photoGallery");
+
+/* ===== PAGE SWITCHING ===== */
+function route(){
+  const id=["home","engineering","fashion","music","photography"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));
+  document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  box.close(); scrollTo(0,0);
+}
+addEventListener("hashchange",route); route();
+</script>
 </body>
 </html>
