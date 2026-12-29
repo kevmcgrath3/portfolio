@@ -126,7 +126,9 @@ h1.name{font-family:Italiana,"Bodoni 72",Didot,serif;font-size:clamp(2.7rem,10vw
 .fold>div{overflow:hidden;min-height:0}
 .fold .grid{padding:8px 0 28px}
 .drawer:hover .fold,.drawer:focus-within .fold,.drawer.open .fold{grid-template-rows:1fr;visibility:visible}
-@media(max-width:850px){.head,.cols,.modal{grid-template-columns:1fr}.meta,.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tiles a{padding:14px;min-height:150px}.tiles h3{font-size:1rem;overflow-wrap:anywhere}.tiles a{min-height:200px}h2{font-size:2rem}.modal .big{height:45vh}}
+.work{display:grid;grid-template-columns:3fr 2fr;gap:40px;align-items:start;margin-bottom:40px}
+.work .entry{padding-top:18px}
+@media(max-width:850px){.work{grid-template-columns:1fr;gap:0}.head,.cols,.modal{grid-template-columns:1fr}.meta,.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tiles a{padding:14px;min-height:150px}.tiles h3{font-size:1rem;overflow-wrap:anywhere}.tiles a{min-height:200px}h2{font-size:2rem}.modal .big{height:45vh}}
 </style>
 </head>
 <body>
@@ -147,8 +149,8 @@ h1.name{font-family:Italiana,"Bodoni 72",Didot,serif;font-size:clamp(2.7rem,10vw
 <section class="view" id="v-home">
   <h1 class="name" id="name" aria-label="Kevin McGrath">Kevin McGrath</h1>
   <svg class="stitch" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 20 C120 2 210 30 310 15 S500 4 596 14"/></svg>
-  <p class="intro lead">Senior-year mechanical engineering student at Brown University, with a passion for creation in multiple mediums.</p>
-  <p class="intro">Mechanical engineer, fashion designer, musician, and photographer. A collection of things built, sewn, composed, and shot.</p>
+  <p class="intro lead">Senior-year mechanical engineering student at Brown University, passionate about creating across multiple mediums.</p>
+  <p class="intro">A collection of things built, sewn, composed, and shot.</p>
   <div class="tiles">
     <a href="#engineering" style="--c:var(--navy);background:var(--navy)" data-img="engineering"><span>01</span><h3>Engineering</h3></a>
     <a href="#fashion" style="--c:var(--wine);background:var(--wine)" data-img="fashion"><span>02</span><h3>Fashion</h3></a>
@@ -161,10 +163,6 @@ h1.name{font-family:Italiana,"Bodoni 72",Didot,serif;font-size:clamp(2.7rem,10vw
   <div class="head"><h2><span class="oval">Engineering</span></h2><p>Industry work, research, and course projects. Hover over a project to read about it, and click for more images.</p></div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="projects"></div>
-  <div class="drawer" id="drawer">
-    <button id="drawerBtn" aria-expanded="false"><span>Other projects</span><span aria-hidden="true">+</span></button>
-    <div class="fold"><div><div class="grid" id="otherProjects"></div></div></div>
-  </div>
 </section>
 
 <section class="view" id="v-fashion">
@@ -175,13 +173,19 @@ h1.name{font-family:Italiana,"Bodoni 72",Didot,serif;font-size:clamp(2.7rem,10vw
 <section class="view" id="v-music">
   <div class="head"><h2><span class="oval">Music</span></h2><p>Composer, producer, lyricist, and vocal performer.</p></div>
   <div id="musicIntro"></div>
-  <div class="cols">
-    <div><iframe src="https://www.youtube.com/embed/SogqXkc3tuk" title="Kevin McGrath music video" allowfullscreen></iframe></div>
-    <div>
-      <div class="entry"><h3>Crasher</h3><p>One of two composers on an hour-long student film about psychedelic dance music. Premiered May 2025 at the Avon Theatre, Providence, RI.</p></div>
-      <div class="entry"><h3>Shoes On the Bed</h3><p>Composing dreamy electronic music for a college interview series.</p>
-        <a href="https://www.youtube.com/@sh0es0nthebed" target="_blank" rel="noopener">YouTube</a> &nbsp;/&nbsp; <a href="https://www.instagram.com/sh0es0nthebed" target="_blank" rel="noopener">Instagram</a></div>
-    </div>
+  <div class="work">
+    <div><iframe src="https://drive.google.com/file/d/1yXE9s6iQJcZfOitjp5WQN2KTnSXmk1SP/preview" title="Crasher" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+    <div class="entry"><h3>Crasher</h3><p>One of two composers of an hour-long student film, centered around psychedelic dance music. It premiered in May 2025 at the Avon Theatre in Providence, RI.</p>
+      <a href="https://drive.google.com/file/d/1yXE9s6iQJcZfOitjp5WQN2KTnSXmk1SP/view" target="_blank" rel="noopener">Open in Google Drive</a></div>
+  </div>
+  <div class="work">
+    <div><iframe src="https://drive.google.com/file/d/1s_lg-kydgQv6_mB5HJ8KgVHw1SPFP112/preview" title="Shoes On the Bed credit music" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+    <div class="entry"><h3>Shoes On the Bed</h3><p>Currently composing the music for a college interview series, creating dreamy electronic sounds.</p>
+      <a href="https://www.youtube.com/@sh0es0nthebed" target="_blank" rel="noopener">YouTube</a> &nbsp;/&nbsp; <a href="https://www.instagram.com/sh0es0nthebed" target="_blank" rel="noopener">Instagram</a> &nbsp;/&nbsp; <a href="https://drive.google.com/file/d/1s_lg-kydgQv6_mB5HJ8KgVHw1SPFP112/view" target="_blank" rel="noopener">Open in Google Drive</a></div>
+  </div>
+  <div class="work">
+    <div><iframe src="https://www.youtube.com/embed/SogqXkc3tuk" title="Complete video" allowfullscreen></iframe></div>
+    <div class="entry"><h3>Complete Videos</h3><p><a href="https://www.youtube.com/@sh0es0nthebed" target="_blank" rel="noopener">See the channel on YouTube</a></p></div>
   </div>
   <div class="gallery" id="musicGallery" style="margin-top:40px"></div>
 </section>
@@ -214,16 +218,16 @@ const projects = [
  {t:"Aerospace CAD Models",d:"Summer 2025",c:"Industry",imgs:["Aero",2],x:"12-week internship at Spincraft MA, making CAD models and shop drawings of spin-forming tooling for aerospace parts."},
  {t:"Heat Pump Lab",d:"Spring 2025",c:"Thermal",imgs:["Heatpump",1],x:"ENGN710 Thermodynamics group project evaluating an instructional heat pump."},
  {t:"Solar-Powered Hydrogen Power Plant",d:"Spring 2025",c:"Thermal",imgs:["Powerplant",1],x:"Thermodynamic flow chart applying energy-law analysis, plus an economic analysis projecting $36M in annual revenue."},
- {t:"Vibration Isolation Machine",other:true,d:"Spring 2024",c:"Design & Build",x:"Designed a vibration-isolation apparatus, optimized it with MATLAB, and built a physical prototype."},
- {t:"Mass Launcher",other:true,d:"Spring 2024",c:"Design & Build",x:"Group task to find which combination of known masses and springs launches a mass at the highest velocity."},
+ {t:"Vibration Isolation Machine",d:"Spring 2024",c:"Design & Build",x:"Designed a vibration-isolation apparatus, optimized it with MATLAB, and built a physical prototype."},
+ {t:"Mass Launcher",d:"Spring 2024",c:"Design & Build",x:"Group task to find which combination of known masses and springs launches a mass at the highest velocity."},
  {t:"Photobooth",d:"Fall 2023",c:"Design & Build",imgs:["Photobooth",3],x:"Working camera built from an Arduino, Raspberry Pi, camera, button, and thermal printer, with Python code and a CAD model."},
- {t:"Bin Buddy",other:true,d:"Fall 2023",c:"Human-Centered",x:"Human-centered design with a persona based on a student's needs and a high-fidelity 1/4-scale prototype."},
- {t:"Sit N' Stand",other:true,d:"Fall 2023",c:"Human-Centered",x:"A chair supporting both sitting and standing, developed from an office worker persona through ideation and low-fidelity prototypes."}
+ {t:"Bin Buddy",d:"Fall 2023",c:"Human-Centered",x:"Human-centered design with a persona based on a student's needs and a high-fidelity 1/4-scale prototype."},
+ {t:"Sit N' Stand",d:"Fall 2023",c:"Human-Centered",x:"A chair supporting both sitting and standing, developed from an office worker persona through ideation and low-fidelity prototypes."}
 ];
 
 const $ = s => document.querySelector(s);
 const el = (tag, props={}) => Object.assign(document.createElement(tag), props);
-const files = p => p.imgs ? Array.from({length:p.imgs[1]},(_,i)=>DIR+p.imgs[0]+(i+1)+".png") : [];
+const files = p => p.found ? p.found : p.imgs ? Array.from({length:p.imgs[1]},(_,i)=>DIR+p.imgs[0]+(i+1)+".png") : [];
 const box = $("#box");
 
 function show(node){ $("#boxBody").replaceChildren(node); box.showModal(); }
@@ -243,18 +247,18 @@ $("#close").onclick=()=>box.close();
 box.onclick=e=>{ if(e.target===box) box.close(); };
 
 function drawProjects(cat){
-  const list=projects.filter(p=>!p.other&&(cat==="Featured"||p.c===cat));
+  const list=projects.filter(p=>(cat==="Featured"||p.c===cat));
   $("#projects").replaceChildren(...list.map(makeCard));
 }
 function makeCard(p){
-    const card=el("button",{className:"card",onclick:()=>openProject(p)});
+    const card=el("button",{className:"card",onclick:()=>openProject(p)}), f=files(p);
     const media=el("span",{className:"media"});
-    const pic=p.imgs ? el("img",{className:"thumb",src:files(p)[0],alt:p.t,loading:"lazy"}) : el("span",{className:"thumb noimg",textContent:p.t});
-    const more=el("span",{className:"more"}), f=files(p);
+    const pic=f.length ? el("img",{className:"thumb",src:f[0],alt:p.t,loading:"lazy"}) : el("span",{className:"thumb noimg",textContent:p.t});
+    const more=el("span",{className:"more"});
     if(f.length>1){
       more.classList.add("full");
       const shots=el("span",{className:"shots"});
-      shots.style.setProperty("--cols",f.length===4?2:f.length);
+      shots.style.setProperty("--cols",f.length<4?f.length:Math.ceil(Math.sqrt(f.length)));
       f.forEach(src=>shots.append(el("img",{src,alt:"",loading:"lazy"})));
       more.append(shots);
     }
@@ -263,16 +267,13 @@ function makeCard(p){
     card.append(media, el("h3",{textContent:p.t}), el("span",{className:"label",textContent:p.d+" / "+p.c}));
     return card;
 }
-["Featured",...new Set(projects.filter(p=>!p.other).map(p=>p.c))].forEach((c,i)=>{
+["Featured",...new Set(projects.map(p=>p.c))].forEach((c,i)=>{
   const b=el("button",{textContent:c});
   b.setAttribute("aria-pressed",i===0);
   b.onclick=()=>{ document.querySelectorAll("#filters button").forEach(o=>o.setAttribute("aria-pressed",o===b)); drawProjects(c); };
   $("#filters").append(b);
 });
 drawProjects("Featured");
-$("#otherProjects").replaceChildren(...projects.filter(p=>p.other).map(makeCard));
-$("#drawerBtn").onclick=()=>$("#drawerBtn").setAttribute("aria-expanded",$("#drawer").classList.toggle("open"));
-
 /* ===== CAROUSELS ===== */
 const carousels={};
 function makeCarousel(host, sources, label, wide){
@@ -354,13 +355,44 @@ async function findPhoto(n){
 Promise.all([1,2,3,4].map(findPhoto)).then(found=>{
   const list=found.filter(Boolean);
   if(!list.length){ $("#photoCar").textContent="Photos could not be loaded."; return; }
-  carousels.photography=makeCarousel("#photoCar",list,"Photograph",true);
+  carousels.photography=makeCarousel("#photoCar",list,"Photograph");
   carousels.photography.update();
 });
 listFolder("Images-music").then(list=>list.filter(n=>!/^music1\./i.test(n)).forEach(n=>{
   const src=path("Images-music",n);
   $("#musicGallery").append(el("img",{src,alt:"",loading:"lazy",onclick:()=>zoom(src)}));
 }));
+
+/* ===== PICTURES FOR THESE PROJECTS: found by the start of the file name ===== */
+const finders={
+  "Vibration Isolation Machine":{match:/^vibration/i,stems:["VibrationIsolation","VibrationIsolationMachine","Vibration"]},
+  "Mass Launcher":{match:/^(mass|launcher)/i,stems:["MassLauncher","Masslauncher"]},
+  "Bin Buddy":{match:/^bin/i,stems:["BinBuddy","Binbuddy"]},
+  "Sit N' Stand":{match:/^sit/i,stems:["SitNStand","SitnStand","Sitnstand","SitStand","SitandStand"]}
+};
+async function probe(stems){
+  for(const stem of stems) for(const type of TYPES){
+    if(!await loads(DIR+stem+"1."+type)) continue;
+    const found=[DIR+stem+"1."+type];
+    for(let n=2;n<=12;n++){
+      let hit=null;
+      for(const t of TYPES){ hit=await loads(DIR+stem+n+"."+t); if(hit) break; }
+      if(!hit) break;
+      found.push(hit);
+    }
+    return found;
+  }
+  return [];
+}
+listFolder("images-engineering").then(async list=>{
+  await Promise.all(projects.filter(p=>finders[p.t]).map(async p=>{
+    const f=finders[p.t];
+    const named=list.filter(n=>f.match.test(n)).map(n=>path("images-engineering",n));
+    p.found=named.length ? named : await probe(f.stems);
+  }));
+  const current=document.querySelector("#filters button[aria-pressed=true]").textContent;
+  drawProjects(current);
+});
 
 /* ===== NAME ANIMATION AND CONTACT ===== */
 let n=0;
