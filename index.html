@@ -344,20 +344,8 @@ async function listFolder(folder){
   }catch(e){ return []; }
 }
 const path=(folder,n)=>folder+"/"+encodeURIComponent(n);
-/* ===== PHOTOGRAPHY: change the 4 if you add photos (photo5, photo6...) ===== */
-const loads=src=>new Promise(done=>{ const i=new Image(); i.onload=()=>done(src); i.onerror=()=>done(null); i.src=src; });
-async function findPhoto(n){
-  for(const folder of ["images-photography","Images-photography"])
-    for(const name of ["photo"+n,"photo%20"+n,"Photo"+n,"Photo%20"+n])
-      for(const type of TYPES){ const hit=await loads(folder+"/"+name+"."+type); if(hit) return hit; }
-  return null;
-}
-Promise.all([1,2,3,4].map(findPhoto)).then(found=>{
-  const list=found.filter(Boolean);
-  if(!list.length){ $("#photoCar").textContent="Photos could not be loaded."; return; }
-  carousels.photography=makeCarousel("#photoCar",list,"Photograph");
-  carousels.photography.update();
-});
+/* ===== PHOTOGRAPHY: change the 13 if you add photos (photo14.png...) ===== */
+carousels.photography=makeCarousel("#photoCar",Array.from({length:13},(_,i)=>"images-photography/photo"+(i+1)+".png"),"Photograph");
 listFolder("Images-music").then(list=>list.filter(n=>!/^music1\./i.test(n)).forEach(n=>{
   const src=path("Images-music",n);
   $("#musicGallery").append(el("img",{src,alt:"",loading:"lazy",onclick:()=>zoom(src)}));
