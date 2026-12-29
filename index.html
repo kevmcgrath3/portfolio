@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevin McGrath | Portfolio</title>
+<meta name="description" content="Portfolio of Kevin McGrath: mechanical engineering, fashion design, music, and photography.">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Italiana&family=Space+Grotesk:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ===== COLORS: change these to restyle the whole site ===== */
@@ -116,6 +119,13 @@ h1.name{font-family:Italiana,"Bodoni 72",Didot,serif;font-size:clamp(2.7rem,10vw
 .shots{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
 .shots img{width:100%;height:100%;min-height:0;object-fit:contain;background:#fff}
 .more.full .words{display:block;font-size:.82rem;line-height:1.45}
+.intro.lead{font:400 clamp(1.15rem,1.8vw,1.5rem)/1.45 "Space Grotesk",sans-serif;margin-bottom:6px}
+.drawer{margin-top:64px;border-top:1px solid var(--grey);border-bottom:1px solid var(--grey)}
+#drawerBtn{display:flex;justify-content:space-between;width:100%;border:0;border-radius:0;padding:22px 0;font-size:1.4rem;text-transform:uppercase}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s ease,visibility .5s}
+.fold>div{overflow:hidden;min-height:0}
+.fold .grid{padding:8px 0 28px}
+.drawer:hover .fold,.drawer:focus-within .fold,.drawer.open .fold{grid-template-rows:1fr;visibility:visible}
 @media(max-width:850px){.head,.cols,.modal{grid-template-columns:1fr}.meta,.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tiles a{padding:14px;min-height:150px}.tiles h3{font-size:1rem;overflow-wrap:anywhere}.tiles a{min-height:200px}h2{font-size:2rem}.modal .big{height:45vh}}
 </style>
 </head>
@@ -137,7 +147,8 @@ h1.name{font-family:Italiana,"Bodoni 72",Didot,serif;font-size:clamp(2.7rem,10vw
 <section class="view" id="v-home">
   <h1 class="name" id="name" aria-label="Kevin McGrath">Kevin McGrath</h1>
   <svg class="stitch" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 20 C120 2 210 30 310 15 S500 4 596 14"/></svg>
-  <p class="intro">Mechanical engineer, fashion designer, musician and photographer. A collection of things built, sewn, composed and shot.</p>
+  <p class="intro lead">Senior-year mechanical engineering student at Brown University, with a passion for creation in multiple mediums.</p>
+  <p class="intro">Mechanical engineer, fashion designer, musician, and photographer. A collection of things built, sewn, composed, and shot.</p>
   <div class="tiles">
     <a href="#engineering" style="--c:var(--navy);background:var(--navy)" data-img="engineering"><span>01</span><h3>Engineering</h3></a>
     <a href="#fashion" style="--c:var(--wine);background:var(--wine)" data-img="fashion"><span>02</span><h3>Fashion</h3></a>
@@ -147,9 +158,13 @@ h1.name{font-family:Italiana,"Bodoni 72",Didot,serif;font-size:clamp(2.7rem,10vw
 </section>
 
 <section class="view" id="v-engineering">
-  <div class="head"><h2><span class="oval">Engineering</span></h2><p>Industry work, research and course projects. Hover over a project to read about it, and click for more images.</p></div>
+  <div class="head"><h2><span class="oval">Engineering</span></h2><p>Industry work, research, and course projects. Hover over a project to read about it, and click for more images.</p></div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="projects"></div>
+  <div class="drawer" id="drawer">
+    <button id="drawerBtn" aria-expanded="false"><span>Other projects</span><span aria-hidden="true">+</span></button>
+    <div class="fold"><div><div class="grid" id="otherProjects"></div></div></div>
+  </div>
 </section>
 
 <section class="view" id="v-fashion">
@@ -158,7 +173,7 @@ h1.name{font-family:Italiana,"Bodoni 72",Didot,serif;font-size:clamp(2.7rem,10vw
 </section>
 
 <section class="view" id="v-music">
-  <div class="head"><h2><span class="oval">Music</span></h2><p>Composer, producer, lyricist and vocal performer.</p></div>
+  <div class="head"><h2><span class="oval">Music</span></h2><p>Composer, producer, lyricist, and vocal performer.</p></div>
   <div id="musicIntro"></div>
   <div class="cols">
     <div><iframe src="https://www.youtube.com/embed/SogqXkc3tuk" title="Kevin McGrath music video" allowfullscreen></iframe></div>
@@ -199,9 +214,9 @@ const projects = [
  {t:"Aerospace CAD Models",d:"Summer 2025",c:"Industry",imgs:["Aero",2],x:"12-week internship at Spincraft MA, making CAD models and shop drawings of spin-forming tooling for aerospace parts."},
  {t:"Heat Pump Lab",d:"Spring 2025",c:"Thermal",imgs:["Heatpump",1],x:"ENGN710 Thermodynamics group project evaluating an instructional heat pump."},
  {t:"Solar-Powered Hydrogen Power Plant",d:"Spring 2025",c:"Thermal",imgs:["Powerplant",1],x:"Thermodynamic flow chart applying energy-law analysis, plus an economic analysis projecting $36M in annual revenue."},
- {t:"Vibration Isolation Machine",other:true,d:"Spring 2024",c:"Design & Build",x:"Designed a vibration-isolation apparatus, optimized it with MATLAB and built a physical prototype."},
+ {t:"Vibration Isolation Machine",other:true,d:"Spring 2024",c:"Design & Build",x:"Designed a vibration-isolation apparatus, optimized it with MATLAB, and built a physical prototype."},
  {t:"Mass Launcher",other:true,d:"Spring 2024",c:"Design & Build",x:"Group task to find which combination of known masses and springs launches a mass at the highest velocity."},
- {t:"Photobooth",d:"Fall 2023",c:"Design & Build",imgs:["Photobooth",3],x:"Working camera built from an Arduino, Raspberry Pi, camera, button and thermal printer, with Python code and a CAD model."},
+ {t:"Photobooth",d:"Fall 2023",c:"Design & Build",imgs:["Photobooth",3],x:"Working camera built from an Arduino, Raspberry Pi, camera, button, and thermal printer, with Python code and a CAD model."},
  {t:"Bin Buddy",other:true,d:"Fall 2023",c:"Human-Centered",x:"Human-centered design with a persona based on a student's needs and a high-fidelity 1/4-scale prototype."},
  {t:"Sit N' Stand",other:true,d:"Fall 2023",c:"Human-Centered",x:"A chair supporting both sitting and standing, developed from an office worker persona through ideation and low-fidelity prototypes."}
 ];
@@ -228,8 +243,10 @@ $("#close").onclick=()=>box.close();
 box.onclick=e=>{ if(e.target===box) box.close(); };
 
 function drawProjects(cat){
-  const list=projects.filter(p=>cat==="Other"?p.other:!p.other&&(cat==="Featured"||p.c===cat));
-  $("#projects").replaceChildren(...list.map(p=>{
+  const list=projects.filter(p=>!p.other&&(cat==="Featured"||p.c===cat));
+  $("#projects").replaceChildren(...list.map(makeCard));
+}
+function makeCard(p){
     const card=el("button",{className:"card",onclick:()=>openProject(p)});
     const media=el("span",{className:"media"});
     const pic=p.imgs ? el("img",{className:"thumb",src:files(p)[0],alt:p.t,loading:"lazy"}) : el("span",{className:"thumb noimg",textContent:p.t});
@@ -245,15 +262,16 @@ function drawProjects(cat){
     media.append(pic, more);
     card.append(media, el("h3",{textContent:p.t}), el("span",{className:"label",textContent:p.d+" / "+p.c}));
     return card;
-  }));
 }
-["Featured",...new Set(projects.filter(p=>!p.other).map(p=>p.c)),"Other"].forEach((c,i)=>{
+["Featured",...new Set(projects.filter(p=>!p.other).map(p=>p.c))].forEach((c,i)=>{
   const b=el("button",{textContent:c});
   b.setAttribute("aria-pressed",i===0);
   b.onclick=()=>{ document.querySelectorAll("#filters button").forEach(o=>o.setAttribute("aria-pressed",o===b)); drawProjects(c); };
   $("#filters").append(b);
 });
 drawProjects("Featured");
+$("#otherProjects").replaceChildren(...projects.filter(p=>p.other).map(makeCard));
+$("#drawerBtn").onclick=()=>$("#drawerBtn").setAttribute("aria-expanded",$("#drawer").classList.toggle("open"));
 
 /* ===== CAROUSELS ===== */
 const carousels={};
@@ -325,9 +343,18 @@ async function listFolder(folder){
   }catch(e){ return []; }
 }
 const path=(folder,n)=>folder+"/"+encodeURIComponent(n);
-listFolder("images-photography").then(list=>{
-  if(!list.length){ $("#photoCar").textContent="Photos could not be loaded right now. Please refresh in a little while."; return; }
-  carousels.photography=makeCarousel("#photoCar",list.map(n=>path("images-photography",n)),"Photograph",true);
+/* ===== PHOTOGRAPHY: change the 4 if you add photos (photo5, photo6...) ===== */
+const loads=src=>new Promise(done=>{ const i=new Image(); i.onload=()=>done(src); i.onerror=()=>done(null); i.src=src; });
+async function findPhoto(n){
+  for(const folder of ["images-photography","Images-photography"])
+    for(const name of ["photo"+n,"photo%20"+n,"Photo"+n,"Photo%20"+n])
+      for(const type of TYPES){ const hit=await loads(folder+"/"+name+"."+type); if(hit) return hit; }
+  return null;
+}
+Promise.all([1,2,3,4].map(findPhoto)).then(found=>{
+  const list=found.filter(Boolean);
+  if(!list.length){ $("#photoCar").textContent="Photos could not be loaded."; return; }
+  carousels.photography=makeCarousel("#photoCar",list,"Photograph",true);
   carousels.photography.update();
 });
 listFolder("Images-music").then(list=>list.filter(n=>!/^music1\./i.test(n)).forEach(n=>{
