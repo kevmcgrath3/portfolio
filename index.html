@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin McGrath | Portfolio</title>
+<style>
+  :root { --bg:#f7f5f1; --ink:#1c1c1c; --soft:#666; --accent:#b4472e; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, sans-serif; }
+  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid #ddd; padding:14px 20px; display:flex; flex-wrap:wrap; gap:20px; }
+  nav a { color:var(--ink); text-decoration:none; }
+  nav a:hover { color:var(--accent); }
+  header, section, footer { max-width:1000px; margin:0 auto; padding:56px 20px; }
+  h1 { font-size:clamp(2.4rem, 8vw, 4.5rem); line-height:1.05; margin:0 0 12px; }
+  h2 { border-bottom:3px solid var(--accent); display:inline-block; margin-top:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:24px; }
+  .photo { aspect-ratio:4/3; background:#e4e0d8; color:var(--soft); display:flex; align-items:center; justify-content:center; }
+  img { width:100%; display:block; }
+  iframe { width:100%; aspect-ratio:16/9; border:0; }
+  h3 { margin:12px 0 4px; }
+  .date { color:var(--soft); font-size:.9rem; margin:0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#engineering">Engineering</a>
+  <a href="#apparel">Apparel Design</a>
+  <a href="#music">Music</a>
+  <a href="#photography">Photography</a>
+</nav>
+
+<header>
+  <h1>Kevin McGrath</h1>
+  <p>Mechanical engineering, fashion design, music, and photography.</p>
+</header>
+
+<section id="engineering">
+  <h2>Engineering</h2>
+  <div class="grid">
+    <!-- To add a picture, replace a "photo" box with: <img src="images/nozzle-1.jpg" alt="Nozzle prototype"> -->
+    <article>
+      <div class="photo">Photo</div>
+      <h3>Dispensing Nozzle Design and Prototyping</h3>
+      <p class="date">Summer 2026</p>
+      <p>Internship at Flexpenser AB in Stockholm, working on prototypes with an elastic membrane nozzle.</p>
+    </article>
+    <article>
+      <div class="photo">Photo</div>
+      <h3>Fluid Trajectories Under Propeller Downwash</h3>
+      <p class="date">Spring 2026</p>
+      <p>Group research with the Zenit Lab on how quadcopter downwash affects fluid spray.</p>
+    </article>
+    <article>
+      <div class="photo">Photo</div>
+      <h3>Photobooth</h3>
+      <p class="date">Fall 2023</p>
+      <p>A working camera built with Arduino, Raspberry Pi, and a thermal printer.</p>
+    </article>
+  </div>
+</section>
+
+<section id="apparel">
+  <h2>Apparel Design</h2>
+  <p>Member of the Fashion at Brown design team for three consecutive years.</p>
+  <div class="grid">
+    <div class="photo">Photo</div>
+    <div class="photo">Photo</div>
+    <div class="photo">Photo</div>
+  </div>
+</section>
+
+<section id="music">
+  <h2>Music</h2>
+  <p>Composer, producer, lyricist, vocal performer.</p>
+  <div class="grid">
+    <article>
+      <iframe src="https://www.youtube.com/embed/SogqXkc3tuk" title="Music video" allowfullscreen></iframe>
+    </article>
+    <article>
+      <h3>Crasher</h3>
+      <p>One of two composers on an hour-long student film, premiered May 2025 at the Avon Theatre in Providence.</p>
+      <h3>Shoes On the Bed</h3>
+      <p>Composing dreamy electronic music for a college interview series.</p>
+    </article>
+  </div>
+</section>
+
+<section id="photography">
+  <h2>Photography</h2>
+  <p>Photographer with Fashion@Brown. Featured in a Rhode Island School of Design senior zine.</p>
+  <div class="grid">
+    <div class="photo">Photo</div>
+    <div class="photo">Photo</div>
+    <div class="photo">Photo</div>
+  </div>
+</section>
+
+<footer>
+  <p>Contact: add your email or LinkedIn link here.</p>
+</footer>
+
+</body>
+</html>
